@@ -12,4 +12,6 @@ Both toe heights must be below 5 cm in adjacent frames. Count the pair as skatin
 
 Timings are on a Tesla V100-SXM2-16GB, FP32, including sampling, codec decode and FK with cached text. Three warmups per budget; three interleaved passes over the 20 samples; synchronized CUDA. Text encoding, rendering and foot locking are excluded. The 60 timing calls do not constitute 60 independent quality samples.
 
+Equal-weighting clips instead of toe pairs gives 20.80%, 7.39%, and 7.69% at 8, 16, and 64 evaluations. All 20 clips had eligible pairs. Dropping one prompt and both its seeds at a time, the 16-minus-8 difference ranges from -14.19 to -8.40 percentage points. The 64-minus-16 difference ranges from -0.36 to +0.01 points. These are sensitivity checks, not population confidence intervals.
+
 These measurements do not establish bilingual parity, state-of-the-art performance, or monotonic improvement with more steps. A lower skating rate can also reflect less movement or fewer near-ground pairs.
