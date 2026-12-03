@@ -1,0 +1,16 @@
+# Explicit Root, Latent Body: Human Motion Diffusion
+
+Research companion to a study of how pelvis coordinates and denoising budgets affect foot sliding in text-conditioned human motion. **Documentation release only.** There is no runnable model, training source, checkpoint, text embedding, or motion dataset in this repository.
+
+## What was tested
+
+The model accepts Mandarin or English text. At 20 Hz it keeps four frames of pelvis position and heading explicit and compresses four frames of articulation and foot contacts into one 196-dimensional latent token. At each DDIM evaluation, a 16-layer Root transformer predicts the root; a 16-layer Body transformer receives its local dynamics. The tested sampler generates a complete clip, not a streaming first frame.
+
+Two questions are kept separate:
+
+1. **Can conversion create sliding before generation?** On 46 paired teacher clips, restoring physical pelvis coordinates in forward kinematics while leaving rotations and contact labels unchanged reduced the median supporting-foot speed from 7.18 to 1.09 cm/s. This is not a reduction measured on freely generated motion.
+2. **What does more sampling buy for the same checkpoint?** On ten Mandarin instructions with two seeds each, going from 8 to 16 evaluations reduced the pooled near-ground toe skating rate. The smaller difference between 16 and 64 is sensitive to which instructions are included. Some lateral steps still slide.
+
+See [evaluation protocol and results](EVALUATION.md) and the [release roadmap](TODO.md). The underlying representation builds on [ARDY](https://research.nvidia.com/labs/sil/projects/ardy/) and [Kimodo](https://research.nvidia.com/labs/sil/projects/kimodo/). This is an independent research project, not an official release of either system.
+
+中文说明：本仓库公开研究说明、评测口径和发布计划，不含训练源码、权重或数据。骨盆修复的数字来自动作数据配对审计，不代表模型自由生成时已经解决滑步。
