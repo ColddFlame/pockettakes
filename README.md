@@ -1,20 +1,23 @@
-# TreadDuet
+# PocketTakes
 
-Companion to **TreadDuet: Where Foot Sliding Enters Text-to-Motion Diffusion**. TreadDuet couples an explicit pelvis trajectory to a latent body generator: at each update the legs receive the movement they must accommodate. **Documentation release only.** There is no runnable model, training source, checkpoint, text embedding, or motion dataset in this repository.
+**Five seconds of full-body motion in 0.55 seconds on a 2022 phone CPU.**
 
-## What was tested
+That is the median for three warm, five-second takes on a OnePlus 10 Pro, using an eight-step INT8 denoiser. The clock covers motion generation, decoding and forward kinematics, starting with a cached condition. The higher-fidelity FP32 sixteen-step path takes 1.17 seconds. [Device, timings and accuracy](MOBILE.md).
 
-The model accepts Mandarin or English text. At 20 Hz it keeps four frames of pelvis position and heading explicit and compresses four frames of articulation and foot contacts into one 196-dimensional latent token. At each DDIM evaluation, a 16-layer Root transformer predicts the root; a 16-layer Body transformer receives its local dynamics. The tested sampler generates a complete clip, not a streaming first frame.
+**Code and model checkpoints are coming soon.** The [evaluation results](EVALUATION.md) and [public release checklist](TODO.md) are available now.
 
-Four questions are kept separate:
+## One cue, several takes
 
-1. **Can conversion create sliding before generation?** On 46 paired teacher clips, restoring physical pelvis coordinates in forward kinematics while leaving rotations and contact labels unchanged reduced the median supporting-foot speed from 7.18 to 1.09 cm/s. This is not a reduction measured on freely generated motion.
-2. **What does more sampling buy for the same checkpoint?** On ten Mandarin instructions with two seeds each, going from 8 to 16 evaluations reduced the pooled near-ground toe skating rate. The smaller difference between 16 and 64 is sensitive to which instructions are included. Some lateral steps still slide.
+Give the model a Mandarin or English direction. Sample another take of the same action, constrain a pose, or start the next take at the position **and heading** where the previous one finished. The research sampler generates whole clips; a desktop continuation test measures how those clips join. Phone throughput and desktop continuation are separate experiments.
 
-3. **How does a matched deployment compare?** On the RTX 3060 English pilot (three prompts, two seeds), 16-step single-pass TreadDuet and Kimodo took 403 and 484 ms, respectively, with 5.3% and 7.5% raw skating. Kimodo also drifted slightly less during the stationary reach. These findings are specific to this panel, not a ranking of all text-to-motion systems.
+PocketTakes stands for **Pocket** deployment and **T**ext **A**nd **K**eyframes for **E**fficient **S**ampling. At 20 Hz, four frames of pelvis motion remain explicit while four frames of body articulation and foot contacts share a 196-dimensional token. At each denoising step, a 16-layer Root transformer passes local dynamics to a 16-layer Body transformer. We do not claim to have invented root/body factorization or keyframe constraints.
 
-4. **Can a model perform one instruction in several ways?** On a larger English development panel (12 prompts, eight seeds), all models completed the left-hand reach in place on all eight trials. TreadDuet had greater variation between those performances than either ARDY-Core40 setting or Kimodo. Across all prompts, however, ten-step ARDY had greater average variation and passed more instruction cues. Four-step ARDY delivered five seconds faster; TreadDuet used less motion-path memory.
+## What the comparisons show
 
-See [evaluation protocol and results](EVALUATION.md) and the [release roadmap](TODO.md). The underlying representation builds on [ARDY](https://research.nvidia.com/labs/sil/projects/ardy/) and [Kimodo](https://research.nvidia.com/labs/sil/projects/kimodo/). This is an independent research project, not an official release of either system.
+- **Variation that still follows a cue.** On 12 English prompts with eight seeds each, matched takes that pass both an instruction cue and a grounding check vary more in limb motion than four-step ARDY-Core40 or single-pass Kimodo, not more than ten-step ARDY. All three baselines pass more cues overall.
+- **Take-to-take transitions.** Six desktop walking chains turn left or right before continuing. Matching the next starting pose is exact by construction; the median pelvis velocity jump over 12 joins falls from 0.356 to 0.073 m/s after guarded correction. This is not a phone streaming benchmark.
+- **Quality behind the headline.** The fastest phone setting is not the fidelity default. On one lateral example it increases toe skating. We report raw results rather than counting display correction as an improvement learned by the model.
 
-中文说明：本仓库公开研究说明、评测口径和发布计划，不含训练源码、权重或数据。骨盆修复的数字来自动作数据配对审计，不代表模型自由生成时已经解决滑步。
+Companion to *PocketTakes: Bilingual Human Motion Generation with Keyframe Control and Mobile CPU Inference*. Related systems: [Kimodo](https://research.nvidia.com/labs/sil/projects/kimodo/) and [ARDY](https://research.nvidia.com/labs/sil/projects/ardy/). This is an independent research project.
+
+中文：2022 年的手机 CPU，0.55 秒生成 5 秒全身动作。桌面另测了「直走 → 左转或右转 → 继续走」的动作衔接。评测现已公开，代码与模型权重即将发布。
