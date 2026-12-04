@@ -1,0 +1,33 @@
+.family-nav{display:block;background:#163c38;color:#eff8f4;border-bottom:1px solid #49635e}
+.family-nav-inner{max-width:1360px;min-height:48px;margin:auto;padding:0 5%;display:flex;align-items:stretch;gap:32px}
+.family-label{align-self:center;font-weight:700;font-size:15px;white-space:nowrap}.family-label em{font-family:Georgia,serif;font-weight:400;color:#bde0cf}
+.family-links{display:flex;align-items:stretch;gap:24px;flex-wrap:wrap}
+.family-links a{display:flex;align-items:center;position:relative;padding:10px 1px;text-decoration:none;color:#cde3db;font-size:14px}
+.family-links a[aria-current]{font-weight:700;color:white;box-shadow:inset 0 -3px #f2bb76}
+.family-links a:hover,.family-links a:focus-visible{color:white;text-decoration:underline;text-underline-offset:4px}
+.family-page{--tone:#146657;--field:#e8f1e6;--accent:#d37a48}
+.family-page.duplex{--field:#e6eff5;--tone:#23586e;--accent:#bb623c}
+.family-page.style{--field:#f2e9df;--tone:#873e39;--accent:#27635b}
+.family-page.biomechanics{--field:#a6a6a6;--tone:#622435;--accent:#812941}
+.skip:not(:focus){position:absolute;left:-10000px}.skip:focus{position:absolute;z-index:10;background:white;padding:12px}
+.family-page .family-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.03fr);align-items:center;min-height:510px;background:var(--field);padding:38px max(5%,calc((100% - 1220px)/2));gap:2%;overflow:hidden}
+.family-copy{z-index:1;padding:12px 0}.project-status{font:650 13px/1.5 ui-monospace,monospace;text-transform:uppercase;color:var(--tone);display:flex;align-items:center;gap:8px}
+.project-status span{width:8px;height:8px;border:1.5px solid currentColor}
+.family-copy h1{font:550 74px/1.04 Georgia,serif;margin:18px 0 8px}.family-copy h1 em{color:var(--tone)}
+.family-subtitle{font:500 29px/1.16 Georgia,serif;max-width:480px}.project-zh{margin-top:8px;font-size:16px;color:var(--tone)}
+.family-intro{max-width:480px;margin-top:18px;line-height:1.6}.family-art{margin:0;position:relative;min-width:0;align-self:stretch;display:flex;justify-content:center;align-items:center;padding-bottom:24px}
+.family-art img{display:block;max-width:100%;width:100%;height:auto;object-fit:contain}
+.biomechanics .family-art img{height:420px;width:auto;max-width:100%}
+.family-art figcaption{position:absolute;bottom:0;left:0;right:0;text-align:center;font:500 12px/1.5 ui-monospace,monospace;color:#334b50}
+.biomechanics .family-art figcaption{color:#2d2c30}
+.family-page .family-outline{display:grid;grid-template-columns:1fr 1.5fr;gap:7%;padding-top:45px;padding-bottom:36px}
+.outline-head h2,.family-release h2{font-size:38px;max-width:380px}.family-outline .folio{color:var(--tone);text-transform:uppercase}
+.family-outline ol{list-style:none;margin:0;padding:0;counter-reset:phase}.family-outline li{counter-increment:phase;display:grid;grid-template-columns:38px 1fr;gap:12px;border-top:1px solid var(--line);padding:17px 0}
+.family-outline li:before{content:counter(phase,decimal-leading-zero);font:600 15px/1.7 ui-monospace,monospace;color:var(--tone)}
+.family-outline h3{font:600 24px/1.2 Georgia,serif}.family-outline li p{margin-top:6px;max-width:630px;color:#465c5a}
+.family-page .family-release{border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:30px;padding-top:28px}
+.family-release p{max-width:700px}.family-release .primary{flex-shrink:0}.attribution{font-size:14px;margin-top:12px}.attribution a{text-underline-offset:3px}
+@media(min-width:1600px){.family-page .family-hero{min-height:550px}}
+@media(max-width:900px){.family-copy h1{font-size:56px}.family-page .family-hero{min-height:425px}.family-subtitle{font-size:25px}.biomechanics .family-art img{height:330px}.family-nav-inner,.family-links{gap:18px}}
+@media(max-width:650px){.family-nav-inner{display:block;padding:8px 4% 0}.family-label{display:block;line-height:1.1}.family-links{justify-content:space-between;gap:3px}.family-links a{padding:9px 1px;font-size:13px;min-height:38px}.family-page .family-hero{display:block;padding:22px 5% 16px;min-height:0}.family-copy{padding:0}.family-copy h1{font-size:50px;margin-top:10px}.family-intro{margin-top:10px}.family-subtitle{font-size:24px}.family-art{width:100%;max-width:480px;margin:12px auto 0;padding-bottom:23px}.family-art img{height:177px}.biomechanics .family-art img{height:205px}.family-art figcaption{font-size:11px}.family-page .family-outline{display:block;padding-top:24px}.family-outline ol{margin-top:18px}.outline-head h2,.family-release h2{font-size:31px}.family-page .family-release{display:block}.family-release .primary{margin-top:16px}}
+@media(max-width:650px){.family-page:not(.biomechanics) .family-art img{height:auto}}
