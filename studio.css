@@ -1,0 +1,7 @@
+.modes label{display:inline-flex;align-items:center;margin-right:14px;gap:3px}
+.kv strong{text-align:right}.studio textarea{width:100%;resize:vertical;min-height:88px;margin:8px 0 12px;padding:10px;font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.live-stage{position:relative}.live-stage canvas{background-color:#f1f5f1;background-image:linear-gradient(#c7d7cf 1px,transparent 1px),linear-gradient(90deg,#c7d7cf 1px,transparent 1px);background-size:24px 24px}
+#live-empty{position:absolute;inset:0 0 52px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;background:#f5f8f4bd;text-align:center}#live-empty[hidden]{display:none}#live-empty strong{font:500 32px Georgia,serif}#live-empty span{font-size:14px;color:#485d60}
+#live-generate{border:0}.studio :disabled{cursor:not-allowed;opacity:.65}
+@media(max-width:430px){header{flex-wrap:wrap}nav{gap:10px}.stagehead{font-size:10px}.inspector .kv{align-items:baseline}}
+.take-links{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:-6px 0 18px}.take-links span{font-size:13px;color:#4b6562}.take-links a{font-size:14px;text-underline-offset:3px}
